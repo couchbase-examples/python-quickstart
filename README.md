@@ -82,6 +82,8 @@ cd src
 python app.py
 ```
 
+> Note: The Flask debugger is off by default. For local development, you can turn it on with `FLASK_DEBUG=1 python app.py`. Never turn it on in a deployed or publicly reachable app, because the Werkzeug debugger can run arbitrary code.
+
 ### Using Docker
 
 - Build the Docker image

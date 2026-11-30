@@ -67,4 +67,7 @@ api.add_namespace(route_ns, path="/api/v1/route")
 api.add_namespace(hotel_ns, path="/api/v1/hotel")
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=8080)
+    # The Werkzeug debugger allows arbitrary code execution, so it is off by
+    # default. Set FLASK_DEBUG=1 to enable it for local development only.
+    debug = os.getenv("FLASK_DEBUG", "0").lower() in ("1", "true")
+    app.run(debug=debug, host="0.0.0.0", port=8080)
